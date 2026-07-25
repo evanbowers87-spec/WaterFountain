@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CSU Accessible Water Station Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Interactive usability prototype</p>
+        <h1>CSU Accessible Water Station</h1>
+      </div>
+      <div class="actions">
+        <span id="status" class="status-pill">Ready</span>
+        <button id="reset" class="utility-button" type="button">Reset prototype</button>
+      </div>
+    </header>
+
+    <p class="testing-note">
+      <strong>Testing mode:</strong> Let participants explore the station without instructions. Their actions appear in the activity log.
+    </p>
+
+    <section class="scene" aria-label="Accessible water station recessed into an indoor CSU hallway wall">
+      <div class="ceiling-light" aria-hidden="true"></div>
+      <div class="hallway-label">FIRST FLOOR • STUDENT SERVICES HALLWAY</div>
+      <div class="wall-plaque">
+        <span class="ram-mark" aria-hidden="true">🐏</span>
+        <span>Colorado State University</span>
+        <small>Accessible hydration station</small>
+      </div>
+
+      <div class="wall-niche">
+        <div class="niche-top-shadow" aria-hidden="true"></div>
+        <div class="niche-side niche-side-left" aria-hidden="true"></div>
+        <div class="niche-side niche-side-right" aria-hidden="true"></div>
+
+        <div class="station-shell">
+          <div class="station-header-strip">
+            <div class="brand-block">
+              <span class="brand-drop" aria-hidden="true">💧</span>
+              <div>
+                <strong>CSU HYDRATION STATION</strong>
+                <small>Filtered drinking water</small>
+              </div>
+            </div>
+            <div class="header-indicators" aria-label="System indicators">
+              <span><i class="indicator-dot"></i> Filter OK</span>
+              <span><i class="indicator-dot"></i> Chilled</span>
+              <span class="access-mark">♿ Accessible</span>
+            </div>
+          </div>
+
+          <div class="station-grid">
+            <aside class="bottle-column" aria-label="Bottle filling station">
+              <div class="hardware-label">
+                <span>BOTTLE FILLER</span>
+                <small>Hands-free sensor area</small>
+              </div>
+
+              <div class="bottle-recess">
+                <div class="recess-light" aria-hidden="true"></div>
+                <div class="bottle-nozzle" aria-hidden="true"></div>
+                <div id="bottleStream" class="bottle-stream" aria-hidden="true"></div>
+                <div class="sensor-line" aria-hidden="true">SENSOR</div>
+                <div class="bottle-shape" aria-hidden="true">
+                  <div class="bottle-neck"></div>
+                  <div id="fill" class="fill"></div>
+                </div>
+                <p id="bottleMsg">Place bottle below nozzle</p>
+              </div>
+
+              <div class="bottle-controls">
+                <button id="waterBtn" class="physical-button water-button" type="button">
+                  <span class="button-face">💧</span>
+                  <span>Hold for water</span>
+                </button>
+                <button id="iceBtn" class="physical-button ice-button" type="button">
+                  <span class="button-face">❄</span>
+                  <span>Add ice</span>
+                </button>
+              </div>
+
+              <div class="fill-meter">
+                <div class="meter-row">
+                  <label for="bottleLevel">Bottle fill</label>
+                  <b id="bottlePct">0%</b>
+                </div>
+                <progress id="bottleLevel" max="100" value="0">0%</progress>
+              </div>
+            </aside>
+
+            <section class="center-column" aria-label="Adjustable drinking fountain">
+              <div class="station-label">
+                <span class="fountain-symbol" aria-hidden="true">⛲</span>
+                <div>
+                  <strong>DRINKING FOUNTAIN</strong>
+                  <small>Adjustable height • chilled filtered water</small>
+                </div>
+              </div>
+
+              <div id="deck" class="deck">
+                <div class="height-readout">
+                  <span>Fountain height</span>
+                  <strong><span id="heightValue">36</span> in</strong>
+                </div>
+
+                <div class="fountain-unit">
+                  <div class="stainless-backplate">
+                    <span class="etched-label">DRINKING WATER</span>
+                    <span class="screw screw-a" aria-hidden="true"></span>
+                    <span class="screw screw-b" aria-hidden="true"></span>
+                  </div>
+
+                  <div class="fountain-bowl">
+                    <div class="inner-bowl" aria-hidden="true"></div>
+                    <div class="drain" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <div class="bubbler" aria-label="Drinking fountain bubbler spout">
+                      <div class="bubbler-base"></div>
+                      <div class="bubbler-head"></div>
+                      <div class="nozzle-hole"></div>
+                      <div id="arc" class="water-arc" aria-hidden="true"></div>
+                    </div>
+                    <div class="splash-highlight" aria-hidden="true"></div>
+                  </div>
+
+                  <div class="front-apron">
+                    <div class="apron-label">
+                      <span class="water-drop" aria-hidden="true">💧</span>
+                      <div>
+                        <strong>Accessible Water Fountain</strong>
+                        <small>Use the button or foot pedal to dispense</small>
+                      </div>
+                    </div>
+                    <div class="apron-seam" aria-hidden="true"></div>
+                  </div>
+                </div>
+
+                <div class="controls-panel" aria-label="Water fountain controls">
+                  <div class="control-group">
+                    <span class="control-title">Height adjust</span>
+                    <div class="paired-controls">
+                      <button id="up" class="hardware-button arrow-button" type="button" aria-label="Raise fountain">
+                        <span>▲</span><small>Raise</small>
+                      </button>
+                      <button id="down" class="hardware-button arrow-button" type="button" aria-label="Lower fountain">
+                        <span>▼</span><small>Lower</small>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="control-group pressure-control">
+                    <label class="control-title" for="pressure">Water pressure</label>
+                    <div class="pressure-hardware">
+                      <span class="minus-mark">−</span>
+                      <input id="pressure" type="range" min="1" max="5" value="3" />
+                      <span class="plus-mark">+</span>
+                    </div>
+                    <div class="pressure-readout">Level <b id="pressureValue">3</b></div>
+                  </div>
+
+                  <div class="control-group dispense-control">
+                    <span class="control-title">Water control</span>
+                    <button id="dispense" class="hardware-button dispense-button" type="button">
+                      <span class="drop-face">💧</span>
+                      <small>Press & hold</small>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <aside class="map-column" aria-label="Static map of nearby campus water stations">
+              <div class="map-screen">
+                <div class="screen-glare" aria-hidden="true"></div>
+                <div class="map-heading">
+                  <small>CAMPUS HYDRATION MAP</small>
+                  <h2>Nearby Stations</h2>
+                </div>
+
+                <div class="static-map" role="img" aria-label="Campus map with a gold marker for this location and green markers for nearby water stations">
+                  <div class="map-grid" aria-hidden="true"></div>
+                  <div class="road r1"></div>
+                  <div class="road r2"></div>
+                  <div class="road r3"></div>
+                  <div class="road r4"></div>
+                  <div class="building b1">Library</div>
+                  <div class="building b2">Student Center</div>
+                  <div class="building b3">Engineering</div>
+                  <div class="building b4">Academic Village</div>
+
+                  <div class="map-pin current" style="left:19%;top:57%">
+                    <span class="pin-shape"></span>
+                    <b>YOU ARE HERE</b>
+                  </div>
+                  <div class="map-pin" style="left:47%;top:29%">
+                    <span class="pin-shape"></span>
+                    <b>Library</b>
+                  </div>
+                  <div class="map-pin" style="left:76%;top:63%">
+                    <span class="pin-shape"></span>
+                    <b>Engineering</b>
+                  </div>
+                  <div class="map-pin" style="left:62%;top:81%">
+                    <span class="pin-shape"></span>
+                    <b>Student Center</b>
+                  </div>
+
+                  <svg viewBox="0 0 700 300" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M128 168 C225 118 294 126 344 88 S480 90 534 176 S470 235 435 224" />
+                  </svg>
+                </div>
+
+                <div class="map-legend">
+                  <span><i class="legend-dot you-dot"></i> You are here</span>
+                  <span><i class="legend-dot other-dot"></i> Nearby station</span>
+                </div>
+              </div>
+
+              <div class="map-note">
+                <strong>Static wayfinding display</strong>
+                <p>The screen always shows this station and nearby refill points.</p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="lower-rail">
+            <div class="maintenance-panel" aria-hidden="true">
+              <span class="vent"></span><span class="vent"></span><span class="vent"></span><span class="vent"></span>
+            </div>
+            <div class="foot-pedal-zone">
+              <div>
+                <strong>Hands-free dispensing</strong>
+                <p>Press and hold the floor pedal.</p>
+              </div>
+              <button id="pedal" class="pedal" type="button">
+                <span class="pedal-top">💧</span>
+                <span>Foot pedal</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="baseboard" aria-hidden="true"></div>
+      <div class="floor" aria-hidden="true">
+        <div class="floor-reflection"></div>
+      </div>
+    </section>
+
+    <section class="testing-grid">
+      <article class="testing-card">
+        <h2>Suggested test tasks</h2>
+        <ol>
+          <li>Adjust the fountain to a comfortable height.</li>
+          <li>Take a drink using the main button.</li>
+          <li>Lower the water pressure.</li>
+          <li>Use only the foot pedal.</li>
+          <li>Fill a bottle with water and ice.</li>
+          <li>Use the map to identify another nearby station.</li>
+        </ol>
+      </article>
+
+      <article class="testing-card">
+        <div class="log-head">
+          <h2>Participant activity</h2>
+          <button id="clear" class="utility-button" type="button">Clear</button>
+        </div>
+        <ul id="log" class="activity-log" aria-live="polite">
+          <li>Prototype opened.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
